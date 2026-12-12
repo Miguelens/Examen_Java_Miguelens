@@ -50,6 +50,9 @@ public abstract class EquipoFotografico {
     }
 
 
+    public abstract double calcularValorDiario();
+
+
 
 
 }

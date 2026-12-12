@@ -29,5 +29,10 @@ public class Lente extends EquipoFotografico {
         this.aperturaMaxima = aperturaMaxima;
     }
 
+    @Override
+    public double calcularValorDiario() {
+        return 8000 + (100 * distanciaFocalMaxima);
+    }
+
 
 }

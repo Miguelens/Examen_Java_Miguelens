@@ -32,6 +32,11 @@ public class Camara extends EquipoFotografico {
     }
 
 
+@Override
+    public double calcularValorDiario() {
+        return 15000 + (500 * resolucion);
+}
+
 
 
 }
