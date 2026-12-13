@@ -56,7 +56,12 @@ public class EquiposController {
     @FXML
     private TableColumn<EquipoFotografico, String> colEstado;
 
+    @FXML
+    private javafx.scene.control.Button btnRegistrar;
+
     private Inventario inventario = new Inventario();
+
+    private EquipoFotografico equipoEnEdicion;
 
     @FXML
     public void initialize() {
@@ -86,6 +91,7 @@ public class EquiposController {
         tblEquipos.setItems(
                 FXCollections.observableArrayList(inventario.getEquipos())
         );
+        tblEquipos.refresh();
     }
 
     @FXML
@@ -122,6 +128,17 @@ public class EquiposController {
             mostrarError("Debes ingresar la marca y el modelo.");
             return;
         }
+        if (equipoEnEdicion != null) {
+            boolean tipoCoincide =
+                    (equipoEnEdicion instanceof Camara && "Cámara".equals(tipo))
+                            || (equipoEnEdicion instanceof Lente && "Lente".equals(tipo));
+
+            if (!tipoCoincide) {
+                mostrarError("No puedes cambiar el tipo del equipo durante la edición.");
+                return;
+            }
+        }
+
 
         if ("Cámara".equals(tipo)) {
 
@@ -148,12 +165,24 @@ public class EquiposController {
                 return;
             }
 
+            if (equipoEnEdicion instanceof Camara camara) {
 
+                camara.setMarca(marca);
+                camara.setModelo(modelo);
+                camara.setResolucion(resolucion);
+                camara.setTipoSensor(tipoSensor);
+
+                actualizarTabla();
+                mostrarMensaje("se ha actualizado correctamente");
+                limpiarFormulario();
+
+            } else {
             Camara camara = new Camara(marca, modelo, resolucion, tipoSensor);
             inventario.agregarEquipo(camara);
             actualizarTabla();
             mostrarMensaje("Cámara registrada correctamente.");
             limpiarFormulario();
+            }
 
         } else if ("Lente".equals(tipo)) {
 
@@ -194,12 +223,24 @@ public class EquiposController {
                 return;
             }
 
+            if (equipoEnEdicion instanceof Lente lente) {
+                lente.setMarca(marca);
+                lente.setModelo(modelo);
+                lente.setDistanciaFocalMaxima(distanciaFocal);
+                lente.setAperturaMaxima(apertura);
+                actualizarTabla();
+                mostrarMensaje("Se ha actualizado correctamente");
+                limpiarFormulario();
+
+
+            } else {
+
             Lente lente = new Lente(marca, modelo, distanciaFocal, apertura);
             inventario.agregarEquipo(lente);
             actualizarTabla();
             mostrarMensaje("Lente registrado correctamente.");
             limpiarFormulario();
-
+            }
         }
     }
     private void mostrarMensaje(String mensaje) {
@@ -222,6 +263,7 @@ public class EquiposController {
 
         alerta.showAndWait();
     }
+    @FXML
     private void limpiarFormulario() {
         cmbTipoEquipo.setValue(null);
         txtMarca.clear();
@@ -230,6 +272,10 @@ public class EquiposController {
         cmbTipoSensor.setValue(null);
         txtDistanciaFocal.clear();
         txtApertura.clear();
+        equipoEnEdicion = null;
+        btnRegistrar.setText("Registrar Equipo");
+
+        tblEquipos.getSelectionModel().clearSelection();
 
         cambiarTipoEquipo();
     }
@@ -246,5 +292,35 @@ public class EquiposController {
         inventario.eliminarPorCodigo(equipoSeleccionado.getCodigo());
         actualizarTabla();
         mostrarMensaje("Equipo eliminado correctamente");
+    }
+
+    @FXML
+    public void editarEquipo() {
+        equipoEnEdicion = tblEquipos.getSelectionModel().getSelectedItem();
+
+        if (equipoEnEdicion == null) {
+            mostrarError("Selecciona un equipo de la tabla para editarlo.");
+            return;
+        }
+
+        txtMarca.setText(equipoEnEdicion.getMarca());
+        txtModelo.setText(equipoEnEdicion.getModelo());
+
+        if (equipoEnEdicion instanceof Camara camara) {
+            cmbTipoEquipo.setValue("Cámara");
+            cambiarTipoEquipo();
+
+            txtResolucion.setText(String.valueOf(camara.getResolucion()));
+            cmbTipoSensor.setValue(camara.getTipoSensor());
+
+        } else if (equipoEnEdicion instanceof Lente lente) {
+            cmbTipoEquipo.setValue("Lente");
+            cambiarTipoEquipo();
+
+            txtDistanciaFocal.setText(String.valueOf(lente.getDistanciaFocalMaxima()));
+            txtApertura.setText(String.valueOf(lente.getAperturaMaxima()));
+
+        }
+        btnRegistrar.setText("Guardar cambios");
     }
 }

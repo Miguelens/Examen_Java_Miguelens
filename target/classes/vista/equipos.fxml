@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox alignment="CENTER" prefHeight="450" prefWidth="700" spacing="15" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="miguelens.controlador.EquiposController">
+<VBox alignment="CENTER" prefHeight="525.0" prefWidth="700" spacing="15" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="miguelens.controlador.EquiposController">
    <children>
       <Label text="Administracion de Equipos" />
       <ComboBox fx:id="cmbTipoEquipo" onAction="#cambiarTipoEquipo" prefWidth="150.0" />
@@ -13,7 +14,7 @@
       <TextField fx:id="txtResolucion" maxWidth="300.0" promptText="Resolucion" />
       <TextField fx:id="txtDistanciaFocal" maxWidth="300.0" promptText="Distancia Focal" />
       <TextField fx:id="txtApertura" maxWidth="300.0" promptText="Apertura" />
-      <Button mnemonicParsing="false" onAction="#registrarEquipo" text="Registrar Equipo" />
+      <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#registrarEquipo" text="Registrar Equipo" />
       <TableView fx:id="tblEquipos" prefHeight="200.0" prefWidth="200.0">
         <columns>
           <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
@@ -26,6 +27,15 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarEquipo" text="Eliminar Equipo" />
+      <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="40.0" prefWidth="200.0">
+        <items>
+            <Button fx:id="btnEliminar" alignment="CENTER" mnemonicParsing="false" onAction="#eliminarEquipo" text="Eliminar Equipo" />
+          <Button fx:id="btnEditar" alignment="CENTER" mnemonicParsing="false" onAction="#editarEquipo" text="Editar Equipo" />
+            <Button mnemonicParsing="false" onAction="#limpiarFormulario" text="Limpiar Formulario" />
+        </items>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </ToolBar>
    </children>
 </VBox>
