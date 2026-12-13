@@ -14,7 +14,7 @@ public abstract class EquipoFotografico {
         this.codigo = codigo;
         this.marca = marca;
         this.modelo = modelo;
-        this.estado = estado;
+        setEstado(estado);
     }
 
     public String getCodigo() {
@@ -46,6 +46,13 @@ public abstract class EquipoFotografico {
     }
 
     public void setEstado(String estado) {
+        if (estado == null
+        || (!estado.equals("Disponible")
+        && !estado.equals("Reservado")
+        && !estado.equals("Arrendado")
+        && !estado.equals("Mantencion"))) {
+            throw new IllegalArgumentException("estado no valido");
+        }
         this.estado = estado;
     }
 
