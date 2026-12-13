@@ -14,5 +14,18 @@
       <TextField fx:id="txtDistanciaFocal" maxWidth="300.0" promptText="Distancia Focal" />
       <TextField fx:id="txtApertura" maxWidth="300.0" promptText="Apertura" />
       <Button mnemonicParsing="false" onAction="#registrarEquipo" text="Registrar Equipo" />
+      <TableView fx:id="tblEquipos" prefHeight="200.0" prefWidth="200.0">
+        <columns>
+          <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
+          <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
+            <TableColumn fx:id="colMarca" prefWidth="75.0" text="Marca" />
+            <TableColumn fx:id="colModelo" prefWidth="75.0" text="Modelo" />
+            <TableColumn fx:id="colEstado" prefWidth="73.20001220703125" text="Estado" />
+        </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+      <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarEquipo" text="Eliminar Equipo" />
    </children>
 </VBox>

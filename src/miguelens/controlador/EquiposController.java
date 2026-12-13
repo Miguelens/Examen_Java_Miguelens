@@ -7,6 +7,13 @@ import miguelens.Inventario;
 import miguelens.Camara;
 import miguelens.Lente;
 import javafx.scene.control.Alert;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import miguelens.EquipoFotografico;
+import javafx.collections.FXCollections;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+
 
 public class EquiposController {
 
@@ -31,6 +38,24 @@ public class EquiposController {
     @FXML
     private TextField txtApertura;
 
+    @FXML
+    private TableView<EquipoFotografico> tblEquipos;
+
+    @FXML
+    private TableColumn<EquipoFotografico, String> colCodigo;
+
+    @FXML
+    private TableColumn<EquipoFotografico, String> colTipo;
+
+    @FXML
+    private TableColumn<EquipoFotografico, String> colMarca;
+
+    @FXML
+    private TableColumn<EquipoFotografico, String> colModelo;
+
+    @FXML
+    private TableColumn<EquipoFotografico, String> colEstado;
+
     private Inventario inventario = new Inventario();
 
     @FXML
@@ -42,8 +67,25 @@ public class EquiposController {
                 "Full Frame",
                 "Micro Cuatro Tercios"
         );
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        colMarca.setCellValueFactory(new PropertyValueFactory<>("marca"));
+        colModelo.setCellValueFactory(new PropertyValueFactory<>("modelo"));
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+
+        colTipo.setCellValueFactory(datos -> {
+            EquipoFotografico equipo = datos.getValue();
+
+            String tipo = equipo instanceof Camara ? "Cámara" : "Lente";
+
+            return new javafx.beans.property.SimpleStringProperty(tipo);
+        });
 
         cambiarTipoEquipo();
+    }
+    private void actualizarTabla() {
+        tblEquipos.setItems(
+                FXCollections.observableArrayList(inventario.getEquipos())
+        );
     }
 
     @FXML
@@ -109,6 +151,7 @@ public class EquiposController {
 
             Camara camara = new Camara(marca, modelo, resolucion, tipoSensor);
             inventario.agregarEquipo(camara);
+            actualizarTabla();
             mostrarMensaje("Cámara registrada correctamente.");
             limpiarFormulario();
 
@@ -153,6 +196,7 @@ public class EquiposController {
 
             Lente lente = new Lente(marca, modelo, distanciaFocal, apertura);
             inventario.agregarEquipo(lente);
+            actualizarTabla();
             mostrarMensaje("Lente registrado correctamente.");
             limpiarFormulario();
 
@@ -188,5 +232,19 @@ public class EquiposController {
         txtApertura.clear();
 
         cambiarTipoEquipo();
+    }
+
+    @FXML
+    public void eliminarEquipo() {
+        EquipoFotografico equipoSeleccionado = tblEquipos.getSelectionModel().getSelectedItem();
+
+        if (equipoSeleccionado == null) {
+            mostrarError("Selecciona un equipo de la tabla para eliminarlo");
+            return;
+        }
+
+        inventario.eliminarPorCodigo(equipoSeleccionado.getCodigo());
+        actualizarTabla();
+        mostrarMensaje("Equipo eliminado correctamente");
     }
 }
