@@ -1,39 +1,25 @@
-import miguelens.Camara;
-import miguelens.Cliente;
-import miguelens.Lente;
-import miguelens.Inventario;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
+public class Main extends Application {
 
-public class Main {
-    public static void main(String[] args) {
+    @Override
+    public void start(Stage escenario) throws Exception {
 
-        Cliente cliente = new Cliente(
-                "12.345.678-9",
-                "Miguel",
-                "Fuentes",
-                "912345678",
-                "miguel@ejemplo.cl"
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/vista/inicio.fxml")
         );
-        Camara camara = new Camara("Nikon", "D3200", 24, "APS-C");
-        Lente lente = new Lente("Tamron", "150-600mm", 600, 6.3);
 
+        Scene escena = new Scene(loader.load());
 
-        System.out.println("Valor diario con descuento: " +
-                cliente.calcularValorConDescuento(camara));
-
-        Inventario inventario = new Inventario();
-        inventario.agregarEquipo(camara);
-        inventario.agregarEquipo(lente);
-        cliente.agregarEquipo(lente);
-        cliente.agregarEquipo(camara);
-
-        System.out.println("Cantidad de equipos: " + cliente.getCantidadEquipos());
-        System.out.println("Equipos en inventario: " + inventario.getCantidadEquipos());
-
-        System.out.println("Codigo de la camara: " + camara.getCodigo());
-
-        System.out.println("Codigo del lente: " + lente.getCodigo());
-
+        escenario.setTitle("Miguelens");
+        escenario.setScene(escena);
+        escenario.show();
     }
 
+    public static void main(String[] args) {
+        launch(args);
+    }
 }

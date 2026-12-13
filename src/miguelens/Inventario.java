@@ -56,5 +56,32 @@ public class Inventario {
         return List.copyOf(equipos);
     }
 
+public EquipoFotografico buscarPorCodigo(String codigo){
+        for (EquipoFotografico equipo : equipos){
+            if (equipo.getCodigo().equals(codigo)){
+                return equipo;
+            }
+        }
+        return null;
+    }
+public boolean eliminarPorCodigo(String codigo){
+        EquipoFotografico equipo = buscarPorCodigo(codigo);
 
+        if (equipo != null){
+            equipos.remove(equipo);
+            return true;
+
+        }
+        return false;
+    }
+
+    public boolean actualizarEstado(String codigo, String nuevoEstado){
+        EquipoFotografico equipo = buscarPorCodigo(codigo);
+
+        if (equipo != null){
+            equipo.setEstado(nuevoEstado);
+            return true;
+        }
+        return false;
+    }
 }

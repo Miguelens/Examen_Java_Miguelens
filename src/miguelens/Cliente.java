@@ -1,6 +1,7 @@
 package miguelens;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Cliente {
     private String rut;
@@ -88,6 +89,10 @@ public class Cliente {
         equipos.add(equipo);
     }
 
+    public boolean quitarEquipo(EquipoFotografico equipo) {
+        return equipos.remove(equipo);
+    }
+
 
     public int getCantidadEquipos() {
         return equipos.size();
@@ -101,6 +106,10 @@ public class Cliente {
         }
 
         return valor;
+    }
+
+    public List<EquipoFotografico> getEquipos() {
+        return List.copyOf(equipos);
     }
 
 
