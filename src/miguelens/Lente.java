@@ -7,8 +7,8 @@ public class Lente extends EquipoFotografico {
     public Lente() {
     }
 
-    public Lente(String codigo, String marca, String modelo, String estado, int distanciaFocalMaxima, double aperturaMaxima) {
-        super(codigo, marca, modelo, estado);
+    public Lente(String marca, String modelo, int distanciaFocalMaxima, double aperturaMaxima) {
+        super(marca, modelo);
         setDistanciaFocalMaxima(distanciaFocalMaxima);
         setAperturaMaxima(aperturaMaxima);
     }

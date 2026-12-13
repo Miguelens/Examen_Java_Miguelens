@@ -1,6 +1,6 @@
 package miguelens;
 
-public abstract class EquipoFotografico {
+public abstract class EquipoFotografico implements Identificable {
 
     private String codigo;
     private String marca;
@@ -10,18 +10,17 @@ public abstract class EquipoFotografico {
     public EquipoFotografico() {
     }
 
-    public EquipoFotografico(String codigo, String marca, String modelo, String estado) {
-        this.codigo = codigo;
+    public EquipoFotografico(String marca, String modelo) {
         this.marca = marca;
         this.modelo = modelo;
-        setEstado(estado);
+        this.estado = "Disponible";
     }
 
     public String getCodigo() {
         return codigo;
     }
 
-    public void setCodigo(String codigo) {
+    void setCodigo(String codigo) {
         this.codigo = codigo;
     }
 
@@ -56,10 +55,7 @@ public abstract class EquipoFotografico {
         this.estado = estado;
     }
 
-
     public abstract double calcularValorDiario();
-
-
 
 
 }

@@ -9,8 +9,8 @@ public class Camara extends EquipoFotografico {
     public Camara() {
 }
 
-    public Camara(String codigo, String marca, String modelo, String estado, int resolucion, String tipoSensor) {
-        super(codigo, marca, modelo, estado);
+    public Camara(String marca, String modelo, int resolucion, String tipoSensor) {
+        super(marca, modelo);
         setResolucion(resolucion);
         setTipoSensor(tipoSensor);
     }

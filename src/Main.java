@@ -14,22 +14,26 @@ public class Main {
                 "912345678",
                 "miguel@ejemplo.cl"
         );
-        cliente.agregarEquipo(new Camara());
-        cliente.agregarEquipo(new Lente());
-        System.out.println("Cantidad de equipos: " + cliente.getCantidadEquipos());
+        Camara camara = new Camara("Nikon", "D3200", 24, "APS-C");
+        Lente lente = new Lente("Tamron", "150-600mm", 600, 6.3);
+
 
         System.out.println("Valor diario con descuento: " +
-                cliente.calcularValorConDescuento(new Camara(
-                        "EQ_CAM_0001", "Nikon", "D3200", "Disponible", 24, "APS-C"
-                )));
+                cliente.calcularValorConDescuento(camara));
+
         Inventario inventario = new Inventario();
+        inventario.agregarEquipo(camara);
+        inventario.agregarEquipo(lente);
+        cliente.agregarEquipo(lente);
+        cliente.agregarEquipo(camara);
 
-        inventario.agregarEquipo(new Camara(
-                "EQ_CAM_0001", "Nikon", "D3200",
-                "Disponible", 24, "APS-C"
-        ));
-
+        System.out.println("Cantidad de equipos: " + cliente.getCantidadEquipos());
         System.out.println("Equipos en inventario: " + inventario.getCantidadEquipos());
+
+        System.out.println("Codigo de la camara: " + camara.getCodigo());
+
+        System.out.println("Codigo del lente: " + lente.getCodigo());
+
     }
 
 }
