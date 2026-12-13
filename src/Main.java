@@ -1,13 +1,35 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import miguelens.Camara;
+import miguelens.Cliente;
+import miguelens.Lente;
+import miguelens.Inventario;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+
+public class Main {
+    public static void main(String[] args) {
+
+        Cliente cliente = new Cliente(
+                "12.345.678-9",
+                "Miguel",
+                "Fuentes",
+                "912345678",
+                "miguel@ejemplo.cl"
+        );
+        cliente.agregarEquipo(new Camara());
+        cliente.agregarEquipo(new Lente());
+        System.out.println("Cantidad de equipos: " + cliente.getCantidadEquipos());
+
+        System.out.println("Valor diario con descuento: " +
+                cliente.calcularValorConDescuento(new Camara(
+                        "EQ_CAM_0001", "Nikon", "D3200", "Disponible", 24, "APS-C"
+                )));
+        Inventario inventario = new Inventario();
+
+        inventario.agregarEquipo(new Camara(
+                "EQ_CAM_0001", "Nikon", "D3200",
+                "Disponible", 24, "APS-C"
+        ));
+
+        System.out.println("Equipos en inventario: " + inventario.getCantidadEquipos());
     }
+
 }
