@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" prefHeight="450" prefWidth="700" spacing="15" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="miguelens.controlador.EquiposController">
+   <children>
+      <Label text="Administracion de Equipos" />
+      <ComboBox fx:id="cmbTipoEquipo" prefWidth="150.0" />
+      <TextField fx:id="txtMarca" />
+      <TextField fx:id="txtModelo" />
+      <Button mnemonicParsing="false" onAction="#registrarEquipo" text="Registrar Equipo" />
+   </children>
+</VBox>
