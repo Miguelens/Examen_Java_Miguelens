@@ -6,9 +6,13 @@
 <VBox alignment="CENTER" prefHeight="450" prefWidth="700" spacing="15" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="miguelens.controlador.EquiposController">
    <children>
       <Label text="Administracion de Equipos" />
-      <ComboBox fx:id="cmbTipoEquipo" prefWidth="150.0" />
-      <TextField fx:id="txtMarca" />
-      <TextField fx:id="txtModelo" />
+      <ComboBox fx:id="cmbTipoEquipo" onAction="#cambiarTipoEquipo" prefWidth="150.0" />
+      <TextField fx:id="txtMarca" maxWidth="300.0" prefHeight="26.0" prefWidth="150.0" promptText="Marca" />
+      <TextField fx:id="txtModelo" maxWidth="300.0" promptText="Modelo" />
+      <ComboBox fx:id="cmbTipoSensor" prefWidth="150.0" />
+      <TextField fx:id="txtResolucion" maxWidth="300.0" promptText="Resolucion" />
+      <TextField fx:id="txtDistanciaFocal" maxWidth="300.0" promptText="Distancia Focal" />
+      <TextField fx:id="txtApertura" maxWidth="300.0" promptText="Apertura" />
       <Button mnemonicParsing="false" onAction="#registrarEquipo" text="Registrar Equipo" />
    </children>
 </VBox>

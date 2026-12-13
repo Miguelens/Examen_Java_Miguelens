@@ -21,7 +21,7 @@ public class Camara extends EquipoFotografico {
 
     public void setResolucion(int resolucion) {
         if (resolucion < 12 || resolucion > 60) {
-            throw new IllegalArgumentException("La resolucion debe estar entre 12 y 60 megapixeles");
+            throw new IllegalArgumentException("La resolucion debe estar entre 12 y 600 megapixeles");
         }
         this.resolucion = resolucion;
     }
