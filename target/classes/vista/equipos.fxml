@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox alignment="CENTER" prefHeight="525.0" prefWidth="700" spacing="15" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="miguelens.controlador.EquiposController">
+<VBox alignment="CENTER" prefHeight="525.0" prefWidth="700" spacing="15" style="-fx-background-color: #202832;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="miguelens.controlador.EquiposController">
    <children>
       <Label text="Administracion de Equipos" />
       <ComboBox fx:id="cmbTipoEquipo" onAction="#cambiarTipoEquipo" prefWidth="150.0" />

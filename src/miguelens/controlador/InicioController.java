@@ -28,6 +28,20 @@ public class InicioController {
     }
 
     public void abrirClientes() {
-        System.out.println("Administrar clientes");
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/vista/clientes.fxml")
+            );
+
+            Scene escena = new Scene(loader.load());
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Miguelens - Administración de clientes");
+            ventana.setScene(escena);
+            ventana.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
