@@ -3,7 +3,7 @@ package miguelens.controlador;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import miguelens.Inventario;
+import miguelens.repository.EquipoRepository;
 import miguelens.Camara;
 import miguelens.Lente;
 import javafx.scene.control.Alert;
@@ -59,7 +59,7 @@ public class EquiposController {
     @FXML
     private javafx.scene.control.Button btnRegistrar;
 
-    private Inventario inventario = new Inventario();
+    private final EquipoRepository equipoRepository = new EquipoRepository();
 
     private EquipoFotografico equipoEnEdicion;
 
@@ -86,10 +86,11 @@ public class EquiposController {
         });
 
         cambiarTipoEquipo();
+        actualizarTabla();
     }
     private void actualizarTabla() {
         tblEquipos.setItems(
-                FXCollections.observableArrayList(inventario.getEquipos())
+                FXCollections.observableArrayList(equipoRepository.listarTodos())
         );
         tblEquipos.refresh();
     }
@@ -171,14 +172,14 @@ public class EquiposController {
                 camara.setModelo(modelo);
                 camara.setResolucion(resolucion);
                 camara.setTipoSensor(tipoSensor);
-
+                equipoRepository.actualizar(equipoEnEdicion);
                 actualizarTabla();
                 mostrarMensaje("se ha actualizado correctamente");
                 limpiarFormulario();
 
             } else {
             Camara camara = new Camara(marca, modelo, resolucion, tipoSensor);
-            inventario.agregarEquipo(camara);
+            equipoRepository.registrar(camara);
             actualizarTabla();
             mostrarMensaje("Cámara registrada correctamente.");
             limpiarFormulario();
@@ -228,6 +229,7 @@ public class EquiposController {
                 lente.setModelo(modelo);
                 lente.setDistanciaFocalMaxima(distanciaFocal);
                 lente.setAperturaMaxima(apertura);
+                equipoRepository.actualizar(equipoEnEdicion);
                 actualizarTabla();
                 mostrarMensaje("Se ha actualizado correctamente");
                 limpiarFormulario();
@@ -236,7 +238,7 @@ public class EquiposController {
             } else {
 
             Lente lente = new Lente(marca, modelo, distanciaFocal, apertura);
-            inventario.agregarEquipo(lente);
+            equipoRepository.registrar(lente);
             actualizarTabla();
             mostrarMensaje("Lente registrado correctamente.");
             limpiarFormulario();
@@ -246,21 +248,17 @@ public class EquiposController {
     private void mostrarMensaje(String mensaje) {
 
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-
         alerta.setTitle("Miguelens");
         alerta.setHeaderText("Registro exitoso");
         alerta.setContentText(mensaje);
-
         alerta.showAndWait();
     }
 
     private void mostrarError(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
-
         alerta.setTitle("Miguelens");
         alerta.setHeaderText("Error de registro");
         alerta.setContentText(mensaje);
-
         alerta.showAndWait();
     }
     @FXML
@@ -274,22 +272,19 @@ public class EquiposController {
         txtApertura.clear();
         equipoEnEdicion = null;
         btnRegistrar.setText("Registrar Equipo");
-
         tblEquipos.getSelectionModel().clearSelection();
-
         cambiarTipoEquipo();
     }
 
     @FXML
     public void eliminarEquipo() {
         EquipoFotografico equipoSeleccionado = tblEquipos.getSelectionModel().getSelectedItem();
-
         if (equipoSeleccionado == null) {
             mostrarError("Selecciona un equipo de la tabla para eliminarlo");
             return;
         }
 
-        inventario.eliminarPorCodigo(equipoSeleccionado.getCodigo());
+        equipoRepository.eliminar(equipoSeleccionado.getCodigo());
         actualizarTabla();
         mostrarMensaje("Equipo eliminado correctamente");
     }
@@ -305,7 +300,6 @@ public class EquiposController {
 
         txtMarca.setText(equipoEnEdicion.getMarca());
         txtModelo.setText(equipoEnEdicion.getModelo());
-
         if (equipoEnEdicion instanceof Camara camara) {
             cmbTipoEquipo.setValue("Cámara");
             cambiarTipoEquipo();

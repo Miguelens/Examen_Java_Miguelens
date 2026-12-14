@@ -20,7 +20,7 @@ public abstract class EquipoFotografico implements Identificable {
         return codigo;
     }
 
-    void setCodigo(String codigo) {
+    public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
 
